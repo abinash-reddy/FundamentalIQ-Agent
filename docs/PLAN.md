@@ -53,7 +53,7 @@ Six thin sheets, revenue and profit bars, a trend ribbon, a gold valuation ring,
 | [AMFI list](https://www.amfiindia.com/listofgroupcompanynames), [NSE circular](https://nsearchives.nseindia.com/content/circulars/CML76592.pdf) | Public documents. | Used by hand to confirm some ISINs. |
 
 ## 7. Gemini
-[`gemini-3.8-flash`](https://aistudio.google.com/docs/models/gemini-3.8-flash): listed as stable, with a free tier and structured output. Called through `@google/genai` with a JSON schema and no tools. Not confirmed with a live call; see [PROGRESS.md](PROGRESS.md).
+[`gemini-3.8-flash`](https://aistudio.google.com/docs/models/gemini-3.8-flash): listed as stable, with a free tier and structured output. Called through `@google/genai` with a JSON schema and no tools. It falls back to `gemini-3.5-flash-lite` when overloaded; see [PROGRESS.md](PROGRESS.md) for the live results.
 
 ## 8. Calculation conventions
 As in section 10 of the spec, and shown on the Methodology page. Two additions are in [DECISIONS.md](DECISIONS.md): how EBIT is derived, and what happens when exceptional items are not reported.

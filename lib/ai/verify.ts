@@ -20,6 +20,12 @@ const ADVICE = [
   word("కొన(?:ండి|వచ్చు|ాలి)|కొనుగోలు చేయ|అమ్మ(?:ండి|వచ్చు|ాలి|ేయండి)|విక్రయించ(?:ండి|ాలి|వచ్చు)|హోల్డ్|పెట్టుబడి పెట్ట(?:ండి|ాలి|వచ్చు)|లక్ష్య ధర|టార్గెట్ ధర|మల్టీబ్యాగర్|గ్యారంటీ|హామీ ఇవ్వబడిన|సరసమైన విలువ", ""),
 ];
 
+/** Models often cite "fact:ID" or "{{fact:ID}}" for ID. Only the wrapping is removed; an ID that does not exist is still rejected. */
+export function tidyCitations(body: ReportBody, ev: Evidence): ReportBody {
+  const tidy = (ids: string[]) => [...new Set(ids.map((id) => id.trim().replace(/^(?:\{\{)?(?:fact|metric|period):/, "").replace(/\}\}$/, "")))].filter((id) => !ev.periods.includes(id));
+  return Object.fromEntries(SECTIONS.map((k) => [k, body[k].map((s) => ({ ...s, evidenceIds: tidy(s.evidenceIds) }))])) as ReportBody;
+}
+
 export function checkStatement(s: Statement, ev: Evidence): { code: Rejection; detail: string }[] {
   const out: { code: Rejection; detail: string }[] = [];
   const known = (id: string) => ev.facts.has(id) || ev.metrics.has(id) || (id === BUSINESS_ID && Boolean(ev.input.company.description));

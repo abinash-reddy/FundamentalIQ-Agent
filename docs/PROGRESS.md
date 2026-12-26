@@ -1,6 +1,6 @@
 # Progress
 
-Last updated 26 December 2026. All seven phases are built. Items marked NOT TESTED still need a key, real files or a person.
+Last updated 26 December 2026. All seven phases are built and live at https://fundamentaliq-agent.vercel.app. Items marked NOT TESTED still need real files, other devices or a person.
 
 ## Phases
 | Phase | State | Gate result |
@@ -10,9 +10,9 @@ Last updated 26 December 2026. All seven phases are built. Items marked NOT TEST
 | 2 3D and landing page | Done | Budgets measured below. WebGL-off, reduced-motion and touch tests pass. |
 | 3 Data and importers | Done, with synthetic files | CSV, XBRL, PDF and typed values work from file to saved dataset. Bad files give a reason. |
 | 4 Calculations and dashboards | Done | Golden values match exactly, the bank profile is correct, and charts match their tables. |
-| 5 Gemini pipeline | Done, live run NOT TESTED | Attack fixtures are rejected. No key was available. |
+| 5 Gemini pipeline | Done | Attack fixtures are rejected. Live reports passed in three languages with the fallback model. |
 | 6 Valuation, comparison, reports | Done | Exports are generated and their contents checked in three languages. Data survives a reload. |
-| 7 Checks and documentation | Done, not deployed | `npm run verify` passed on 26 December 2026. |
+| 7 Checks and documentation | Done | `npm run verify` passed on 26 December 2026. |
 
 ## Test results
 | Check | Result |
@@ -21,7 +21,7 @@ Last updated 26 December 2026. All seven phases are built. Items marked NOT TEST
 | Browser (Chromium) | 54 of 54 passed with 6 workers, in 3.7 minutes |
 | Routes | 20 routes × 3 languages × 2 themes × 2 widths, checked for accessibility, console errors and sideways scrolling |
 | Client files | No key name and no source maps. No key was set, so a real key value could not be searched for. |
-| Live Gemini | NOT TESTED: 3 tests skipped |
+| Live Gemini | 4 of 4 passed on 26 December 2026. All three reports were written by `gemini-3.5-flash-lite`, because `gemini-3.8-flash` was overloaded. |
 
 ### Speed (local production build, throttled mobile Lighthouse)
 | Measure | Budget | Landing page |
@@ -41,11 +41,10 @@ Last updated 26 December 2026. All seven phases are built. Items marked NOT TEST
 All Hindi and Telugu text, above all the disclaimers and the financial terms in [the glossary](../messages/glossary.md).
 
 ## NOT TESTED
-- Live Gemini answers, and that the model ID works with a real key.
+- A full report written by `gemini-3.8-flash`. The key can see the model, but it was overloaded.
 - XBRL files from a real filing. Tag names were not confirmed against the official taxonomy.
 - Real annual report PDFs. Only small generated ones were used.
 - Firefox, Safari, physical phones and screen readers.
-- A Vercel deployment.
 
 ## Known limits
 - Data stays in one browser. There is no account or sync.
@@ -57,6 +56,4 @@ All Hindi and Telugu text, above all the disclaimers and the financial terms in 
 
 ## Next step
 1. Import one real XBRL results file from a non-financial company and one from a bank, and compare every value with the filing.
-2. Add a Gemini key and run `npm run test:gemini`.
-3. Have the Hindi and Telugu text reviewed.
-4. Deploy with the steps in the [README](../README.md).
+2. Have the Hindi and Telugu text reviewed.

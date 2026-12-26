@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "@/app/api/research/route";
 import { SAMPLES } from "@/data/samples";
 import { buildEvidence, buildEvidenceInput, BUSINESS_ID, evidenceHash } from "@/lib/ai/evidence";
+import { REQUEST_SCHEMA } from "@/lib/ai/gemini";
 import { runResearch, type Generate } from "@/lib/ai/pipeline";
 import { buildEvidencePrompt } from "@/lib/ai/prompt";
 import { ReportSchema, SECTIONS, type ReportBody, type ResearchEvent, type Statement } from "@/lib/ai/schema";
@@ -71,6 +72,16 @@ describe("pipeline", () => {
     expect(events.filter((e) => e.type === "stage" && e.status === "start").map((e) => (e as { stage: string }).stage)).toEqual(["load", "validate", "calculate", "evidence", "interpret", "verify"]);
     expect(last).toMatchObject({ type: "result", dropped: 0, cached: false });
   });
+  it("accepts citations written with a prefix or braces, but not unknown ones", async () => {
+    const wrapped = (id: string) => [s(`Revenue was {{fact:${ID}}}.`, [id, "period:FY2026"])];
+    const { last } = await run(async () => JSON.stringify(body({ revenue: wrapped(`fact:${ID}`), summary: wrapped(`{{fact:${ID}}}`), strengths: wrapped("fact:made_up.FY2026") })));
+    expect(last).toMatchObject({ type: "result", dropped: 1, body: { revenue: [{ evidenceIds: [ID] }], summary: [{ evidenceIds: [ID] }], strengths: [] } });
+  });
+  it("names the model that really wrote the report", async () => {
+    const { last } = await run(async () => ({ text: JSON.stringify(body()), model: "fallback" }));
+    expect(last).toMatchObject({ type: "result", model: "fallback" });
+  });
+  it("sends Gemini no length limits, which it refuses", () => expect(JSON.stringify(REQUEST_SCHEMA)).not.toMatch(/minLength|maxLength|minItems|maxItems/));
   it("retries once with the reasons, then drops what still fails", async () => {
     const prompts: string[] = [];
     const { last } = await run(async ({ prompt }) => { prompts.push(prompt); return JSON.stringify(body({ strengths: [s("Revenue hit 9999.")] })); });

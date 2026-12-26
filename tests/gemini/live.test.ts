@@ -25,5 +25,5 @@ it.skipIf(!generate).each(LOCALES)("live report in %s passes verification", asyn
   if (last?.type !== "result") throw new Error(`No report: ${JSON.stringify(last)}`);
   expect(verifyReport(last.body, buildEvidence(input)).problems).toEqual([]);
   expect(last.body.summary[0].text).toMatch(SCRIPT[locale]);
-  console.info(`${locale}: ${last.model}, ${last.dropped} statements dropped`);
+  process.stdout.write(`${locale}: ${last.model}, ${last.dropped} statements dropped\n`);
 });

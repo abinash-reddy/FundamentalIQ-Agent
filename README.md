@@ -18,7 +18,7 @@ Copy `.env.example` to `.env.local` and add a key from [Google AI Studio](https:
 GEMINI_API_KEY=your-key
 GEMINI_MODEL=gemini-3.8-flash
 ```
-The key stays on the server. Without it, reports are written from fixed templates.
+The key stays on the server. Without it, reports are written from fixed templates. If the main model is overloaded, `gemini-3.5-flash-lite` is used instead, and the report says so.
 
 Before offering this to other people, read [Google's terms](https://aistudio.google.com/docs/terms). As we read them in December 2026:
 - On the free tier, Google may use the content to improve its products, and people may review it.
@@ -76,7 +76,7 @@ Gemini receives structured evidence and may refer to a value only by its ID, suc
 The Methodology page lists them all, with their conventions. A ratio that cannot be calculated says why. Debt ratios and free cash flow are not applied to banks and NBFCs.
 
 ## Not tested
-- **Live Gemini calls.** No key was available. The pipeline and verifier were tested with written responses.
+- **`gemini-3.8-flash` reports.** The model was overloaded during testing. Live reports in all three languages passed with the fallback, `gemini-3.5-flash-lite`.
 - **Real XBRL filings.** Only synthetic files were used, and the tag names were not confirmed against the official taxonomy. Check every value in your first import.
 - **Real annual report PDFs.** Only small generated PDFs were used.
 - **Hindi and Telugu wording.** Needs a native reviewer.

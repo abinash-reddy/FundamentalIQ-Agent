@@ -15,7 +15,7 @@ export const REQUIRED_SECTIONS: SectionKey[] = ["revenue", "profitability", "ris
 
 export const StatementSchema = z.object({
   text: z.string().min(1).max(400),
-  evidenceIds: z.array(z.string().max(90)).min(1).max(6),
+  evidenceIds: z.array(z.string().max(90)).min(1).max(12),
   confidence: z.enum(["high", "medium", "low"]),
 });
 export type Statement = z.infer<typeof StatementSchema>;

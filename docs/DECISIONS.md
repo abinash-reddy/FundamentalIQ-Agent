@@ -23,3 +23,5 @@ Differences from the spec, and choices it left open.
 | 17 | TypeScript stays on version 5. | The Next.js lint rules do not support version 7. |
 | 18 | `cn` is imported from the `cn` package. | The current shadcn/ui generator installs it; it is published from the shadcn-ui organisation. |
 | 19 | The Gemini SDK call uses `generateContent` with `responseJsonSchema`. | It is in the installed type definitions. Google's newer documentation also describes an Interactions API. |
+| 20 | If the main Gemini model is overloaded, slow or out of quota, the request moves to `gemini-3.5-flash-lite`. The report names the model that wrote it. | On 26 December 2026 `gemini-3.8-flash` returned 503 (high demand) even for tiny requests. |
+| 21 | Length limits are left out of the schema sent to Gemini, and "fact:" or braces around a cited ID are removed before checking. | Gemini refuses nested limits, and models often add the prefix. Limits are still checked here, and unknown IDs are still rejected. |

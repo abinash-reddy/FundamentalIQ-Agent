@@ -2,15 +2,15 @@ import { validateDataset } from "@/lib/finance/validate";
 import { buildEvidence, evidenceHash } from "./evidence";
 import { buildEvidencePrompt, systemPrompt } from "./prompt";
 import { EvidenceInputSchema, PROMPT_VERSION, ReportSchema, type AiErrorCode, type ReportBody, type ResearchEvent, type Stage } from "./schema";
-import { describeProblem, verifyReport } from "./verify";
+import { describeProblem, tidyCitations, verifyReport } from "./verify";
 
 export class AiError extends Error {
   constructor(readonly code: AiErrorCode) {
     super(code);
   }
 }
-export type Generate = (args: { system: string; prompt: string }) => Promise<string>;
-type CacheEntry = { body: ReportBody; generatedAt: string; dropped: number };
+export type Generate = (args: { system: string; prompt: string }) => Promise<string | { text: string; model: string }>;
+type CacheEntry = { body: ReportBody; model: string; generatedAt: string; dropped: number };
 const cache = new Map<string, CacheEntry>();
 const CACHE_LIMIT = 60;
 
@@ -46,29 +46,34 @@ export async function runResearch(raw: string, model: string, generate: Generate
     const hit = cache.get(hash);
     if (hit) {
       done(); start("verify"); done();
-      emit({ type: "result", ...hit, model, cached: true });
+      emit({ type: "result", ...hit, cached: true });
       return;
     }
     if (!generate) throw new AiError("no_key");
     const ask = async (feedback: string[]) => {
-      const text = await generate({ system: systemPrompt(input.locale), prompt: buildEvidencePrompt(evidence, feedback) });
+      const reply = await generate({ system: systemPrompt(input.locale), prompt: buildEvidencePrompt(evidence, feedback) });
+      const { text, model: writer } = typeof reply === "string" ? { text: reply, model } : reply;
       if (!text.trim()) throw new AiError("empty");
       let body: unknown;
       try { body = JSON.parse(text); } catch { throw new AiError("truncated"); }
       const r = ReportSchema.safeParse(body);
-      return r.success ? { ok: true as const, body: r.data } : { ok: false as const, errors: r.error.issues.slice(0, 10).map((i) => `${i.path.join(".")}: ${i.message}`) };
+      return r.success ? { ok: true as const, body: tidyCitations(r.data, evidence), writer } : { ok: false as const, errors: r.error.issues.slice(0, 10).map((i) => `${i.path.join(".")}: ${i.message}`) };
     };
     let answer = await ask([]);
     done();
 
     start("verify");
     let checked = answer.ok ? verifyReport(answer.body, evidence) : null;
+    let writer = answer.ok ? answer.writer : model;
     if (!checked || checked.problems.length || !checked.complete) {
       const feedback = !answer.ok ? answer.errors : [...checked!.problems.map(describeProblem), ...(checked!.complete ? [] : ["revenue, profitability, risks and summary must not be empty"])];
       try {
         answer = await ask(feedback);
         const second = answer.ok ? verifyReport(answer.body, evidence) : null;
-        if (second?.complete || !checked?.complete) checked = second;
+        if (second?.complete || !checked?.complete) {
+          checked = second;
+          if (answer.ok) writer = answer.writer;
+        }
       } catch (e) {
         // A failed retry must not discard statements from the first answer that already passed.
         if (!checked?.complete) throw e;
@@ -76,10 +81,10 @@ export async function runResearch(raw: string, model: string, generate: Generate
     }
     if (!checked?.complete) throw new AiError("unverified");
     done();
-    const entry: CacheEntry = { body: checked.clean, generatedAt: now.toISOString(), dropped: new Set(checked.problems.map((p) => `${p.section}${p.index}`)).size };
+    const entry: CacheEntry = { body: checked.clean, model: writer, generatedAt: now.toISOString(), dropped: new Set(checked.problems.map((p) => `${p.section}${p.index}`)).size };
     if (cache.size >= CACHE_LIMIT) cache.delete(cache.keys().next().value as string);
     cache.set(hash, entry);
-    emit({ type: "result", ...entry, model, cached: false });
+    emit({ type: "result", ...entry, cached: false });
   } catch (e) {
     emit({ type: "error", stage, code: e instanceof AiError ? e.code : "server_error" });
   }

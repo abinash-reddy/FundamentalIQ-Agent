@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC TEST FILE. Not a real filing. All values are invented. -->
+<xbrli:xbrl xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:t="http://example.test/taxonomy" xmlns:iso4217="http://www.xbrl.org/2003/iso4217" xmlns:xbrldi="http://xbrl.org/2006/xbrldi">
+<xbrli:context id="Y"><xbrli:entity><xbrli:identifier scheme="http://example.test">SYNTH</xbrli:identifier></xbrli:entity><xbrli:period><xbrli:startDate>2024-04-01</xbrli:startDate><xbrli:endDate>2025-03-31</xbrli:endDate></xbrli:period></xbrli:context>
+<xbrli:context id="Q"><xbrli:entity><xbrli:identifier scheme="http://example.test">SYNTH</xbrli:identifier></xbrli:entity><xbrli:period><xbrli:startDate>2025-01-01</xbrli:startDate><xbrli:endDate>2025-03-31</xbrli:endDate></xbrli:period></xbrli:context>
+<xbrli:context id="I"><xbrli:entity><xbrli:identifier scheme="http://example.test">SYNTH</xbrli:identifier></xbrli:entity><xbrli:period><xbrli:instant>2025-03-31</xbrli:instant></xbrli:period></xbrli:context>
+<xbrli:context id="S"><xbrli:entity><xbrli:identifier scheme="http://example.test">SYNTH</xbrli:identifier></xbrli:entity><xbrli:period><xbrli:startDate>2024-04-01</xbrli:startDate><xbrli:endDate>2025-03-31</xbrli:endDate></xbrli:period><xbrli:scenario><xbrldi:explicitMember dimension="t:SegmentAxis">t:SegmentOne</xbrldi:explicitMember></xbrli:scenario></xbrli:context>
+<xbrli:unit id="INR"><xbrli:measure>iso4217:INR</xbrli:measure></xbrli:unit><xbrli:unit id="EPS"><xbrli:divide><xbrli:unitNumerator><xbrli:measure>iso4217:INR</xbrli:measure></xbrli:unitNumerator><xbrli:unitDenominator><xbrli:measure>xbrli:shares</xbrli:measure></xbrli:unitDenominator></xbrli:divide></xbrli:unit><xbrli:unit id="pure"><xbrli:measure>xbrli:pure</xbrli:measure></xbrli:unit>
+<t:NameOfTheCompany contextRef="Y">Synthetic Works Limited</t:NameOfTheCompany>
+<t:NatureOfReportStandaloneConsolidated contextRef="Y">Consolidated</t:NatureOfReportStandaloneConsolidated>
+<t:WhetherResultsAreAuditedOrUnaudited contextRef="Y">Audited</t:WhetherResultsAreAuditedOrUnaudited>
+<t:RevenueFromOperations contextRef="Y" unitRef="INR" decimals="0">12000000000</t:RevenueFromOperations>
+<t:RevenueFromOperations contextRef="Q" unitRef="INR" decimals="0">3200000000</t:RevenueFromOperations>
+<t:RevenueFromOperations contextRef="S" unitRef="INR" decimals="0">7000000000</t:RevenueFromOperations>
+<t:OtherIncome contextRef="Y" unitRef="INR" decimals="0">120000000</t:OtherIncome>
+<t:FinanceCosts contextRef="Y" unitRef="INR" decimals="0">300000000</t:FinanceCosts>
+<t:DepreciationDepletionAndAmortisationExpense contextRef="Y" unitRef="INR" decimals="0">600000000</t:DepreciationDepletionAndAmortisationExpense>
+<t:ProfitBeforeTax contextRef="Y" unitRef="INR" decimals="0">1500000000</t:ProfitBeforeTax>
+<t:ProfitLossForPeriod contextRef="Y" unitRef="INR" decimals="0">1125000000</t:ProfitLossForPeriod>
+<t:ProfitLossForPeriod contextRef="Q" unitRef="INR" decimals="0">310000000</t:ProfitLossForPeriod>
+<t:Assets contextRef="I" unitRef="INR" decimals="0">15000000000</t:Assets>
+<t:Liabilities contextRef="I" unitRef="INR" decimals="0">7000000000</t:Liabilities>
+<t:EquityAttributableToOwnersOfParent contextRef="I" unitRef="INR" decimals="0">8000000000</t:EquityAttributableToOwnersOfParent>
+<t:BorrowingsCurrent contextRef="I" unitRef="INR" decimals="0">1000000000</t:BorrowingsCurrent>
+<t:BorrowingsNoncurrent contextRef="I" unitRef="INR" decimals="0">2400000000</t:BorrowingsNoncurrent>
+<t:CashFlowsFromUsedInOperatingActivities contextRef="Y" unitRef="INR" decimals="0">1700000000</t:CashFlowsFromUsedInOperatingActivities>
+<t:SomeBrandNewTag contextRef="Y" unitRef="INR" decimals="0">42</t:SomeBrandNewTag>
+<t:DilutedEarningsLossPerShareFromContinuingAndDiscontinuedOperations contextRef="Y" unitRef="EPS" decimals="0">11.25</t:DilutedEarningsLossPerShareFromContinuingAndDiscontinuedOperations>
+</xbrli:xbrl>

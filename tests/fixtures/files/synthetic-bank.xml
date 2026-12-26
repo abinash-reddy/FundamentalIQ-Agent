@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC TEST FILE. Not a real filing. All values are invented. -->
+<xbrli:xbrl xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:t="http://example.test/taxonomy" xmlns:iso4217="http://www.xbrl.org/2003/iso4217" xmlns:xbrldi="http://xbrl.org/2006/xbrldi">
+<xbrli:context id="Y"><xbrli:entity><xbrli:identifier scheme="http://example.test">SYNTH</xbrli:identifier></xbrli:entity><xbrli:period><xbrli:startDate>2024-04-01</xbrli:startDate><xbrli:endDate>2025-03-31</xbrli:endDate></xbrli:period></xbrli:context>
+<xbrli:context id="I"><xbrli:entity><xbrli:identifier scheme="http://example.test">SYNTH</xbrli:identifier></xbrli:entity><xbrli:period><xbrli:instant>2025-03-31</xbrli:instant></xbrli:period></xbrli:context>
+<xbrli:unit id="INR"><xbrli:measure>iso4217:INR</xbrli:measure></xbrli:unit><xbrli:unit id="EPS"><xbrli:divide><xbrli:unitNumerator><xbrli:measure>iso4217:INR</xbrli:measure></xbrli:unitNumerator><xbrli:unitDenominator><xbrli:measure>xbrli:shares</xbrli:measure></xbrli:unitDenominator></xbrli:divide></xbrli:unit><xbrli:unit id="pure"><xbrli:measure>xbrli:pure</xbrli:measure></xbrli:unit>
+<t:NatureOfReportStandaloneConsolidated contextRef="Y">Standalone</t:NatureOfReportStandaloneConsolidated>
+<t:WhetherResultsAreAuditedOrUnaudited contextRef="Y">Unaudited</t:WhetherResultsAreAuditedOrUnaudited>
+<t:InterestEarned contextRef="Y" unitRef="INR" decimals="0">9000000000</t:InterestEarned>
+<t:InterestExpended contextRef="Y" unitRef="INR" decimals="0">5000000000</t:InterestExpended>
+<t:OtherIncome contextRef="Y" unitRef="INR" decimals="0">900000000</t:OtherIncome>
+<t:ProvisionsOtherThanTaxAndContingencies contextRef="Y" unitRef="INR" decimals="0">400000000</t:ProvisionsOtherThanTaxAndContingencies>
+<t:ProfitLossForThePeriod contextRef="Y" unitRef="INR" decimals="0">1200000000</t:ProfitLossForThePeriod>
+<t:Deposits contextRef="I" unitRef="INR" decimals="0">90000000000</t:Deposits>
+<t:Advances contextRef="I" unitRef="INR" decimals="0">70000000000</t:Advances>
+<t:PercentageOfGrossNpa contextRef="I" unitRef="pure" decimals="0">0.0215</t:PercentageOfGrossNpa>
+<t:PercentageOfNpa contextRef="I" unitRef="pure" decimals="0">0.0062</t:PercentageOfNpa>
+<t:CapitalAdequacyRatio contextRef="I" unitRef="pure" decimals="0">0.171</t:CapitalAdequacyRatio>
+</xbrli:xbrl>
